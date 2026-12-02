@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>개인 사이트</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      :root {
+        --purple: #7C5CFF;
+        --purple-dark: #6547E0;
+        --purple-soft: #EFEAFF;
+        --purple-softer: #F6F3FF;
+        --bg: #F7F6FB;
+        --card: #FFFFFF;
+        --ink: #26222F;
+        --ink-2: #55506A;
+        --ink-3: #9791AB;
+        --line: #ECE9F4;
+        --danger: #E5484D;
+        --danger-soft: #FDECEC;
+        --shadow: 0 2px 10px rgba(88, 66, 180, .07), 0 10px 28px rgba(88, 66, 180, .05);
+        --shadow-lg: 0 12px 40px rgba(60, 40, 140, .18);
+        --radius: 20px;
+        --font-body: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+        --font-display: "Jua", "Pretendard Variable", Pretendard, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 15.5px;
+        line-height: 1.55;
+        word-break: keep-all;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      input, textarea { font-family: inherit; }
+      img { display: block; }
+      .hidden { display: none !important; }
+
+      /* ---------- 공통 ---------- */
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; border-radius: 999px; font-weight: 700; font-size: 15px;
+        padding: 10px 20px; min-height: 44px; transition: transform .12s ease, background .15s ease;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-primary { background: var(--purple); color: #fff; box-shadow: 0 6px 16px rgba(124, 92, 255, .35); }
+      .btn-primary:hover { background: var(--purple-dark); }
+      .btn-ghost { background: #fff; color: var(--ink-2); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+      .btn-danger-ghost { background: #fff; color: var(--danger); border: 1.5px solid #F6D5D6; }
+      .btn-danger-ghost:hover { background: var(--danger-soft); }
+      .btn-block { width: 100%; }
+      .icon-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-2);
+        flex: none;
+      }
+      .icon-btn:hover { background: var(--purple-soft); color: var(--purple); }
+      .field { margin-bottom: 16px; }
+      .field label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 7px; color: var(--ink); }
+      .field .hint { font-weight: 400; color: var(--ink-3); font-size: 12.5px; margin-left: 6px; }
+      .input, .textarea {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 14px; background: #fff;
+        padding: 11px 14px; font-size: 15px; color: var(--ink); outline: none;
+      }
+      .input:focus, .textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-soft); }
+      .textarea { resize: vertical; min-height: 84px; line-height: 1.6; }
+      .textarea.mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13.5px; }
+      .error-text { color: var(--danger); font-size: 13.5px; min-height: 20px; margin: 6px 0 0; font-weight: 600; }
+
+      /* ---------- 로고 ---------- */
+      .logo-mark {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #8B6CFF, #7C5CFF 55%, #6A48F0);
+        color: #fff; border-radius: 12px; flex: none;
+        box-shadow: 0 4px 12px rgba(124, 92, 255, .35);
+      }
+      .logo-mark svg { display: block; }
+      .logo-text { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; }
+
+      /* ---------- 로그인 화면 ---------- */
+      .center-screen {
+        min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+        padding: 40px 20px 48px;
+      }
+      .login-box { width: 100%; max-width: 400px; margin: auto 0; text-align: center; }
+      .login-logo { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 10px; }
+      .login-logo .logo-mark { width: 76px; height: 76px; border-radius: 24px; }
+      .login-name { font-family: var(--font-display); font-size: 30px; margin: 0; }
+      .login-tagline { color: var(--ink-2); margin: 4px 0 34px; font-size: 15px; }
+      .btn-google {
+        width: 100%; background: #fff; color: var(--ink); border: 1.5px solid var(--line);
+        border-radius: 999px; min-height: 54px; font-size: 16px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        box-shadow: var(--shadow);
+      }
+      .btn-google:hover { border-color: #D9D2F2; }
+      .divider { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: 12.5px; margin: 22px 0 16px; }
+      .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .email-form { text-align: left; }
+      .email-form .input { margin-bottom: 10px; min-height: 48px; border-radius: 14px; }
+      .btn-email { width: 100%; min-height: 48px; font-size: 15px; }
+      .login-links { margin-top: 18px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+      .text-link {
+        background: none; border: 0; color: var(--ink-3); font-size: 13.5px; font-weight: 600;
+        padding: 8px 12px; min-height: 36px; border-radius: 8px;
+      }
+      .text-link:hover { color: var(--purple); }
+      .text-link strong { color: var(--purple); }
+
+      .mini-btn {
+        border: 1.5px solid var(--line); background: #fff; color: var(--purple-dark); font-weight: 700;
+        border-radius: 999px; padding: 5px 13px; font-size: 12.5px; min-height: 32px;
+      }
+      .mini-btn:hover { border-color: var(--purple); }
+      .mini-btn.danger { color: var(--danger); border-color: #F6D5D6; }
+      .mini-btn.danger:hover { background: var(--danger-soft); border-color: var(--danger); }
+
+      /* ---------- 앱 상단바 ---------- */
+      .appbar {
+        position: sticky; top: 0; z-index: 30; background: rgba(247, 246, 251, .88);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .appbar-in { display: flex; align-items: center; gap: 9px; height: 60px; }
+      .appbar .logo-mark { width: 34px; height: 34px; border-radius: 11px; }
+      .appbar .logo-text { font-size: 20px; }
+      .appbar .spacer { flex: 1; }
+      .avatar-dot {
+        width: 38px; height: 38px; border-radius: 50%; border: 0; flex: none;
+        background: linear-gradient(135deg, #B79CFF, #7C5CFF); color: #fff;
+        font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center;
+      }
+
+      /* ---------- 히어로 ---------- */
+      .hero {
+        position: relative; overflow: hidden; border-radius: 26px; margin-top: 14px;
+        background: linear-gradient(120deg, #7C5CFF 0%, #9678FF 58%, #B18CFF 100%);
+        color: #fff; padding: 30px 26px 32px; box-shadow: 0 14px 30px rgba(124, 92, 255, .28);
+      }
+      .hero::before, .hero::after {
+        content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .14);
+      }
+      .hero::before { width: 190px; height: 190px; right: -56px; top: -70px; }
+      .hero::after { width: 110px; height: 110px; right: 74px; bottom: -58px; background: rgba(255, 255, 255, .10); }
+      .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 5.4vw, 32px); line-height: 1.3; margin: 0 0 8px; position: relative; z-index: 1; }
+      .hero p { margin: 0; font-size: 14.5px; opacity: .92; position: relative; z-index: 1; }
+
+      /* ---------- 검색 ---------- */
+      .searchbar {
+        display: flex; align-items: center; gap: 9px; background: #fff; border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 4px 16px; margin-top: 18px; box-shadow: var(--shadow);
+      }
+      .searchbar svg { flex: none; color: var(--ink-3); }
+      .searchbar input { flex: 1; border: 0; outline: none; font-size: 15px; background: transparent; min-height: 42px; color: var(--ink); }
+      .searchbar input::placeholder { color: var(--ink-3); }
+
+      /* ---------- 작품 카드 그리드 ---------- */
+      .section-head { display: flex; align-items: baseline; gap: 8px; margin: 26px 2px 14px; }
+      .section-head h2 { font-size: 18px; margin: 0; font-weight: 800; }
+      .section-head .count { color: var(--purple); font-weight: 800; font-size: 14px; }
+      .grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+        gap: 14px; padding-bottom: 110px;
+      }
+      @media (min-width: 720px) { .grid { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 18px; } }
+      .work-card {
+        background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+        overflow: hidden; border: 0; padding: 0; text-align: left; width: 100%;
+        transition: transform .15s ease, box-shadow .15s ease; color: var(--ink);
+      }
+      .work-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+      .work-card .thumb { aspect-ratio: 1 / 1.06; background: var(--purple-soft); position: relative; overflow: hidden; }
+      .work-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .thumb-fallback {
+        width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(140deg, #D9CCFF, #A98BFF 70%, #8B6CFF);
+        color: #fff; font-family: var(--font-display); font-size: 52px;
+      }
+      .work-card .card-body { padding: 13px 14px 15px; }
+      .work-card .name { font-size: 16.5px; font-weight: 800; margin: 0 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .work-card .intro {
+        color: var(--ink-2); font-size: 13.5px; margin: 7px 0 0; line-height: 1.5;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 40px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+      .chip {
+        background: var(--purple-soft); color: var(--purple-dark); font-size: 11.5px; font-weight: 700;
+        border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+      }
+      .chip.more { background: #F1EFF7; color: var(--ink-3); }
+      .hashtags { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--purple-dark); font-weight: 700; font-size: 14px; }
+
+      .empty {
+        text-align: center; padding: 58px 20px 90px; color: var(--ink-3);
+      }
+      .empty .empty-icon {
+        width: 74px; height: 74px; margin: 0 auto 16px; border-radius: 50%;
+        background: var(--purple-soft); display: flex; align-items: center; justify-content: center; color: var(--purple);
+      }
+      .empty h3 { color: var(--ink); font-size: 17px; margin: 0 0 6px; }
+      .empty p { margin: 0 0 20px; font-size: 14px; }
+
+      /* ---------- 하단 네비 ---------- */
+      .bottomnav {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: rgba(255, 255, 255, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .bottomnav-in { max-width: 960px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-around; padding: 6px 12px 4px; }
+      .nav-item {
+        display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none;
+        color: var(--ink-3); font-size: 11.5px; font-weight: 700; padding: 6px 12px; min-height: 52px; border-radius: 14px;
+      }
+      @media (min-width: 720px) { .nav-item { padding: 6px 18px; } }
+      .nav-item.active { color: var(--purple); }
+      .nav-fab {
+        width: 54px; height: 54px; border-radius: 50%; border: 0; margin-top: -22px;
+        background: linear-gradient(135deg, #8B6CFF, #6A48F0); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 22px rgba(124, 92, 255, .45);
+      }
+      .nav-fab:active { transform: scale(.94); }
+
+      /* ---------- 마이 탭 ---------- */
+      .my-panel { padding-bottom: 110px; }
+      .profile-row {
+        display: flex; align-items: center; gap: 14px; background: #fff; border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px; margin-top: 18px;
+      }
+      .profile-row .avatar-dot { width: 52px; height: 52px; font-size: 20px; }
+      .profile-row .p-name { font-weight: 800; font-size: 16.5px; }
+      .profile-row .p-mail { color: var(--ink-3); font-size: 13.5px; word-break: break-all; }
+      .menu-list { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); margin-top: 14px; overflow: hidden; }
+      .menu-item {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; background: none;
+        padding: 16px 20px; font-size: 15px; font-weight: 600; color: var(--ink); min-height: 54px;
+      }
+      .menu-item + .menu-item { border-top: 1px solid var(--line); }
+      .menu-item:hover { background: var(--purple-softer); }
+      .menu-item.danger { color: var(--danger); }
+      .menu-item svg { color: var(--ink-3); flex: none; }
+      .menu-item.danger svg { color: var(--danger); }
+      .my-note { color: var(--ink-3); font-size: 13px; margin: 16px 4px 0; line-height: 1.6; }
+      .nickname-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; margin-top: 14px; }
+      .nickname-card label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 7px; }
+      .nickname-card .hint { color: var(--ink-3); font-size: 12.5px; margin: 8px 0 0; line-height: 1.55; }
+      .nickname-row { display: flex; gap: 8px; }
+      .nickname-row .input { flex: 1; min-width: 0; }
+      .nickname-row .btn { flex: none; min-height: 44px; padding: 10px 18px; }
+
+      /* ---------- 상세 / 편집 시트 ---------- */
+      .sheet {
+        position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto;
+        animation: sheet-in .22s ease;
+      }
+      @media (min-width: 760px) {
+        .sheet { left: 50%; right: auto; transform: translateX(-50%); width: 720px; box-shadow: var(--shadow-lg); animation: none; }
+      }
+      @keyframes sheet-in { from { transform: translateY(26px); opacity: .4; } to { transform: none; opacity: 1; } }
+      .sheet-bar {
+        position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px;
+        background: rgba(247, 246, 251, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        padding: 8px 12px; min-height: 56px;
+      }
+      .sheet-bar .title { font-weight: 800; font-size: 16.5px; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .detail-hero { position: relative; background: var(--purple-soft); }
+      .detail-hero img { width: 100%; max-height: 420px; object-fit: cover; }
+      .detail-hero .thumb-fallback { height: 240px; font-size: 84px; }
+      .detail-body { padding: 22px 22px 60px; max-width: 640px; margin: 0 auto; }
+      .detail-body h2 { font-family: var(--font-display); font-weight: 400; font-size: 27px; margin: 0 0 8px; }
+      .detail-short { font-size: 16px; color: var(--ink-2); margin: 0 0 10px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+      .detail-meta { color: var(--ink-3); font-size: 12.5px; margin-top: 14px; }
+      .detail-section { margin-top: 28px; }
+      .detail-section > h3 {
+        font-size: 13px; font-weight: 800; color: var(--purple); letter-spacing: .04em; margin: 0 0 9px;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .detail-section > h3 .mini-btn { margin-left: auto; }
+      .detail-text { font-size: 15.5px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; word-break: break-word; margin: 0; }
+      .detail-img { width: 100%; border-radius: 16px; margin: 0 0 12px; }
+      .prompt-box {
+        background: #241E3A; color: #E4DEFF; border-radius: 16px; padding: 16px 18px;
+        font-size: 14px; line-height: 1.7;
+        white-space: pre-wrap; word-break: break-word;
+      }
+      .char-item { display: flex; gap: 14px; padding: 14px 0; }
+      .char-item + .char-item { border-top: 1px solid var(--line); }
+      .char-item .c-photo {
+        width: 76px; height: 76px; border-radius: 16px; object-fit: cover; flex: none; background: var(--purple-soft);
+      }
+      .char-item .c-photo-fallback {
+        width: 76px; height: 76px; border-radius: 16px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(140deg, #D9CCFF, #8B6CFF); color: #fff;
+        font-family: var(--font-display); font-size: 30px;
+      }
+      .char-item .c-name { font-weight: 800; font-size: 16px; margin: 2px 0 4px; }
+      .char-item .c-desc { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; margin: 0; }
+      .ep-item { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 10px; }
+      .ep-item .e-title { font-weight: 800; font-size: 15.5px; margin: 0 0 6px; display: flex; gap: 8px; align-items: baseline; }
+      .ep-item .e-num { color: var(--purple); font-size: 12.5px; font-weight: 800; flex: none; }
+      .ep-item .e-content { font-size: 14.5px; line-height: 1.7; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; margin: 0; }
+      .detail-actions { display: flex; gap: 10px; margin-top: 34px; }
+      .detail-actions .btn { flex: 1; }
+
+      /* ---------- 편집 ---------- */
+      .editor-body { padding: 8px 22px 60px; max-width: 640px; margin: 0 auto; }
+      .editor-group { margin-top: 30px; }
+      .editor-group:first-child { margin-top: 14px; }
+      .editor-group > h3 {
+        font-size: 15px; font-weight: 800; color: var(--ink); margin: 0 0 4px;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .editor-group > h3 .g-tag {
+        background: var(--purple); color: #fff; font-size: 11px; font-weight: 800;
+        border-radius: 7px; padding: 2px 8px; letter-spacing: .02em;
+      }
+      .editor-group > .g-desc { color: var(--ink-3); font-size: 12.5px; margin: 0 0 14px; }
+      .cover-preview {
+        width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
+        background: var(--purple-soft); margin: 6px 0 10px; position: relative;
+      }
+      .cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+      .cover-preview .cover-empty {
+        width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px;
+        align-items: center; justify-content: center; color: var(--purple);
+        background: linear-gradient(140deg, #E7DEFF, #C9B4FF); font-weight: 700; font-size: 14px;
+      }
+      .img-btns { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+      .file-label {
+        display: inline-flex; align-items: center; gap: 7px; background: var(--purple); color: #fff;
+        font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 8px 16px; min-height: 38px; cursor: pointer;
+      }
+      .rep-row {
+        background: #fff; border: 1.5px solid var(--line); border-radius: 18px;
+        padding: 16px; margin-bottom: 12px;
+      }
+      .rep-row .rep-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .rep-row .rep-head .rep-title { font-weight: 800; font-size: 14px; flex: 1; }
+      .rep-row .field:last-child { margin-bottom: 0; }
+      .char-photo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+      .char-photo-preview {
+        width: 64px; height: 64px; border-radius: 14px; overflow: hidden; flex: none;
+        background: linear-gradient(140deg, #D9CCFF, #8B6CFF); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-display); font-size: 24px;
+        background-size: cover; background-position: center;
+      }
+      .add-row-btn {
+        width: 100%; border: 1.5px dashed #C9BDF2; background: var(--purple-softer); color: var(--purple-dark);
+        border-radius: 16px; font-weight: 800; font-size: 14.5px; padding: 13px; min-height: 48px;
+      }
+      .add-row-btn:hover { border-color: var(--purple); }
+
+      /* ---------- 관리자 ---------- */
+      .admin-hero {
+        border-radius: 22px; margin-top: 14px; padding: 22px 20px;
+        background: #241E3A; color: #fff; box-shadow: 0 10px 26px rgba(36,30,58,.22);
+      }
+      .admin-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin: 0 0 6px; line-height: 1.3; }
+      .admin-hero p { margin: 0; font-size: 13.5px; opacity: .86; line-height: 1.6; }
+      .admin-badge {
+        display: inline-flex; align-items: center; gap: 5px; background: #FFD166; color: #4A3200;
+        font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 9px; vertical-align: middle;
+      }
+      .owner-line {
+        display: flex; align-items: center; gap: 5px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+        color: var(--ink-3); font-size: 11.5px; font-weight: 600; line-height: 1.4; word-break: break-all;
+      }
+      .owner-line svg { flex: none; }
+      .owner-banner {
+        margin: 0 0 16px; background: #FFF7DB; border: 1.5px solid #F3D97A; border-radius: 14px;
+        padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: #5C4A00;
+      }
+      .owner-banner strong { display: block; font-size: 12px; letter-spacing: .02em; margin-bottom: 2px; }
+      .rules-box {
+        background: #17122A; color: #D9D2FF; border-radius: 16px; padding: 14px 16px;
+        font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 12px; line-height: 1.65;
+        white-space: pre-wrap; word-break: break-word; overflow-x: auto; margin: 10px 0 0;
+      }
+      .admin-info-card {
+        background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; margin-top: 14px;
+      }
+      .admin-info-card h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .admin-info-card p { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
+      .readonly-note {
+        background: var(--purple-softer); border: 1.5px solid var(--purple-soft); color: var(--purple-dark);
+        border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 700; text-align: center; margin-top: 22px;
+      }
+
+      /* ---------- 모달 / 토스트 ---------- */
+      .modal-back {
+        position: fixed; inset: 0; z-index: 80; background: rgba(30, 24, 54, .45);
+        display: flex; align-items: center; justify-content: center; padding: 22px;
+      }
+      .modal {
+        background: #fff; border-radius: 22px; padding: 24px; width: 100%; max-width: 340px;
+        box-shadow: var(--shadow-lg); text-align: center; animation: sheet-in .18s ease;
+      }
+      .modal h3 { margin: 0 0 8px; font-size: 17px; }
+      .modal p { margin: 0 0 20px; color: var(--ink-2); font-size: 14px; }
+      .modal .modal-btns { display: flex; gap: 9px; }
+      .modal .modal-btns .btn { flex: 1; }
+      .btn-danger { background: var(--danger); color: #fff; }
+      .toast {
+        position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(16px);
+        background: #2B2440; color: #fff; font-size: 14px; font-weight: 600; border-radius: 999px;
+        padding: 11px 20px; z-index: 90; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+        max-width: calc(100vw - 40px); text-align: center; box-shadow: var(--shadow-lg);
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .preview-banner {
+        background: #FFF4D6; color: #7A5B00; font-size: 13px; font-weight: 700; text-align: center;
+        padding: 9px 14px; border-radius: 12px; margin-top: 14px;
+      }
+      .spinner {
+        width: 34px; height: 34px; border-radius: 50%; margin: 70px auto;
+        border: 4px solid var(--purple-soft); border-top-color: var(--purple);
+        animation: spin .8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .sheet, .modal { animation: none; }
+        .work-card, .btn, .toast { transition: none; }
+        .spinner { animation-duration: 2s; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= 로딩 ================= -->
+    <div id="screen-loading" class="center-screen">
+      <div>
+        <div class="spinner" role="status" aria-label="불러오는 중"></div>
+      </div>
+    </div>
+
+    <!-- ================= 로그인 ================= -->
+    <div id="screen-login" class="center-screen hidden">
+      <div class="login-box">
+        <div class="login-logo">
+          <span class="logo-mark" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" fill="#fff"/><circle cx="18.6" cy="17.4" r="1.7" fill="#fff" opacity=".75"/></svg></span>
+          <h1 class="login-name">작품 보관함</h1>
+        </div>
+        <p class="login-tagline">표지부터 프롬프트까지, 작품 하나에 모두 담아요.<br />로그인하면 어느 기기에서든 내 작품이 그대로 보여요.</p>
+
+        <button type="button" class="btn-google" id="google-login-btn">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+          Google로 로그인
+        </button>
+
+        <div class="divider">또는 이메일로</div>
+        <form class="email-form" id="email-form" novalidate>
+          <input type="email" class="input" id="email-input" placeholder="이메일" autocomplete="email" />
+          <input type="password" class="input" id="password-input" placeholder="비밀번호" autocomplete="current-password" />
+          <div id="nickname-field" class="hidden">
+            <input type="text" class="input" id="nickname-input" placeholder="닉네임 (선택 · 비우면 이메일 앞부분으로 설정돼요)" autocomplete="nickname" maxlength="20" />
+          </div>
+          <p class="error-text" id="login-error"></p>
+          <button type="submit" class="btn btn-primary btn-email" id="email-submit-btn">이메일로 로그인</button>
+        </form>
+        <div class="login-links">
+          <button type="button" class="text-link" id="toggle-signup-btn">계정이 없어요 — <strong>회원가입</strong></button>
+          <button type="button" class="text-link" id="login-preview-btn">연결 없이 <strong>디자인 미리보기</strong></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 앱 ================= -->
+    <div id="screen-app" class="hidden">
+      <header class="appbar">
+        <div class="wrap appbar-in">
+          <span class="logo-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" fill="#fff"/><circle cx="18.6" cy="17.4" r="1.7" fill="#fff" opacity=".75"/></svg></span>
+          <span class="logo-text">작품 보관함</span>
+          <span class="spacer"></span>
+          <button type="button" class="avatar-dot" id="appbar-avatar" aria-label="내 정보">?</button>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <div class="preview-banner hidden" id="preview-banner">미리보기 모드예요. 실제로 저장하려면 로그인해 주세요. <button type="button" class="mini-btn" id="preview-exit-btn" style="margin-left:6px">미리보기 종료</button></div>
+
+        <!-- 홈 탭 -->
+        <section id="tab-home">
+          <div class="hero">
+            <h1>AI와 함께 만들어가는<br />나만의 이야기</h1>
+            <p>표지, 프롬프트, 설정집, 에피소드까지 작품 하나에 모두 담아요.</p>
+          </div>
+          <div class="searchbar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input type="search" id="search-input" placeholder="제목이나 태그로 검색" aria-label="작품 검색" />
+          </div>
+          <div class="section-head">
+            <h2>내 작품</h2><span class="count" id="work-count"></span>
+          </div>
+          <div class="grid" id="work-grid"></div>
+          <div class="empty hidden" id="empty-state">
+            <div class="empty-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+            </div>
+            <h3 id="empty-title">아직 저장한 작품이 없어요</h3>
+            <p id="empty-desc">아래 + 버튼을 눌러 첫 작품을 만들어보세요.</p>
+            <button type="button" class="btn btn-primary" id="empty-add-btn">+ 새 작품 만들기</button>
+          </div>
+          <div class="spinner hidden" id="grid-spinner" role="status" aria-label="작품 불러오는 중"></div>
+        </section>
+
+        <!-- 관리자 탭 (관리자 계정으로 로그인했을 때만 보임) -->
+        <section id="tab-admin" class="hidden">
+          <div class="admin-hero">
+            <h1>관리자 · 전체 작품 <span class="admin-badge">ADMIN</span></h1>
+            <p>로그인한 모든 사용자의 작품을 한곳에서 볼 수 있어요. 이 화면에서는 보기만 가능하고, 수정·삭제는 작품 주인만 할 수 있어요.</p>
+          </div>
+          <div class="searchbar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input type="search" id="admin-search-input" placeholder="제목, 태그, 주인 이메일로 검색" aria-label="전체 작품 검색" />
+          </div>
+          <div class="section-head">
+            <h2>전체 작품</h2><span class="count" id="admin-work-count"></span>
+          </div>
+          <div id="admin-permission-box" class="admin-info-card hidden">
+            <h3>Firestore 규칙을 업데이트해 주세요</h3>
+            <p>관리자 계정이 모든 작품을 읽으려면 Firestore 규칙에 관리자 읽기 허용이 필요해요. Firebase 콘솔 → Firestore Database → 규칙에 아래 규칙을 붙여넣고 게시해 주세요. 관리자 이메일 <strong>ksmath1900574@gmail.com</strong> 로 로그인했을 때만 전체 읽기가 허용돼요.</p>
+            <div class="rules-box" id="admin-rules-text">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        &amp;&amp; request.auth.token.email == 'ksmath1900574@gmail.com';
+    }
+    // 본인 데이터: 본인만 읽기/쓰기 + 관리자는 읽기 가능
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+      allow read: if isAdmin();
+    }
+    // collectionGroup('works') 조회용 — 관리자는 모든 works 읽기 가능
+    match /{path=**}/works/{workId} {
+      allow read: if isAdmin();
+    }
+  }
+}</div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="admin-copy-rules-btn" style="min-height:40px;padding:8px 16px;font-size:13.5px">규칙 복사하기</button>
+              <button type="button" class="btn btn-ghost" id="admin-retry-btn" style="min-height:40px;padding:8px 16px;font-size:13.5px">다시 불러오기</button>
+            </div>
+            <p id="admin-permission-error" style="margin-top:10px;color:var(--danger);font-weight:600"></p>
+          </div>
+          <div class="grid" id="admin-work-grid"></div>
+          <div class="empty hidden" id="admin-empty-state">
+            <div class="empty-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3 id="admin-empty-title">아직 저장된 작품이 없어요</h3>
+            <p id="admin-empty-desc">사용자들이 작품을 저장하면 여기에 모두 보여요.</p>
+          </div>
+          <div class="spinner hidden" id="admin-grid-spinner" role="status" aria-label="전체 작품 불러오는 중"></div>
+          <div style="height:110px"></div>
+        </section>
+
+        <!-- 마이 탭 -->
+        <section id="tab-my" class="my-panel hidden">
+          <div class="profile-row">
+            <span class="avatar-dot" id="my-avatar">?</span>
+            <div style="min-width:0">
+              <div class="p-name" id="my-name">내 계정 <span class="admin-badge hidden" id="my-admin-badge">관리자</span></div>
+              <div class="p-mail" id="my-email"></div>
+            </div>
+          </div>
+          <div class="nickname-card">
+            <label for="my-nickname-input">닉네임</label>
+            <div class="nickname-row">
+              <input type="text" class="input" id="my-nickname-input" placeholder="닉네임" maxlength="20" autocomplete="nickname" />
+              <button type="button" class="btn btn-primary" id="my-nickname-save-btn">저장</button>
+            </div>
+            <p class="hint">상단 프로필과 작품 주인 표시에 이메일 대신 이 닉네임이 보여요. 비우고 저장하면 이메일 앞부분으로 설정돼요.</p>
+          </div>
+          <div class="admin-info-card hidden" id="my-admin-box">
+            <h3>관리자 계정으로 로그인했어요 <span class="admin-badge">ADMIN</span></h3>
+            <p>하단 <strong>관리자</strong> 탭에서 모든 사용자의 작품을 볼 수 있어요. 관리자 화면에서는 보기만 가능하고 수정·삭제는 할 수 없어요.<br /><br />전체 작품이 보이지 않으면 Firestore 규칙에 관리자 읽기 허용이 필요해요. 아래 규칙을 Firebase 콘솔 → Firestore Database → 규칙에 붙여넣고 게시해 주세요. 핵심은 <strong>request.auth.token.email == 'ksmath1900574@gmail.com'</strong> 일 때 읽기를 허용하는 부분이에요.</p>
+            <div class="rules-box" id="my-rules-text">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        &amp;&amp; request.auth.token.email == 'ksmath1900574@gmail.com';
+    }
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+      allow read: if isAdmin();
+    }
+    match /{path=**}/works/{workId} {
+      allow read: if isAdmin();
+    }
+  }
+}</div>
+            <button type="button" class="btn btn-ghost" id="my-copy-rules-btn" style="margin-top:12px;min-height:40px;padding:8px 16px;font-size:13.5px">규칙 복사하기</button>
+          </div>
+          <div class="menu-list">
+            <button type="button" class="menu-item danger" id="logout-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+              로그아웃
+            </button>
+          </div>
+          <p class="my-note">작품 데이터는 Firebase Firestore(gaein-saiteu)에 계정별로 저장돼요. 다른 기기나 브라우저에서 같은 계정으로 로그인하면 같은 작품 목록이 보여요.</p>
+        </section>
+      </main>
+
+      <nav class="bottomnav" aria-label="주요 메뉴">
+        <div class="bottomnav-in">
+          <button type="button" class="nav-item active" id="nav-home">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+            홈
+          </button>
+          <button type="button" class="nav-item hidden" id="nav-admin">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            관리자
+          </button>
+          <button type="button" class="nav-fab" id="nav-add" aria-label="새 작품 만들기">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="nav-item" id="nav-my">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M5 20.5c.9-3.6 3.7-5.4 7-5.4s6.1 1.8 7 5.4"/></svg>
+            마이
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ================= 작품 상세 ================= -->
+    <div id="sheet-detail" class="sheet hidden" role="dialog" aria-modal="true" aria-label="작품 상세">
+      <div class="sheet-bar">
+        <button type="button" class="icon-btn" id="detail-back" aria-label="뒤로 가기">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="title" id="detail-title"></span>
+        <span style="width:40px"></span>
+      </div>
+      <div class="detail-hero" id="detail-hero"></div>
+      <div class="detail-body">
+        <div class="owner-banner hidden" id="detail-owner-banner">
+          <strong>작품 주인 · 관리자 보기 (읽기 전용)</strong>
+          <span id="detail-owner-text"></span>
+        </div>
+        <h2 id="detail-name"></h2>
+        <p class="detail-short" id="detail-short"></p>
+        <div class="hashtags" id="detail-tags"></div>
+
+        <section class="detail-section" id="sec-intro">
+          <h3>소개글</h3>
+          <img class="detail-img hidden" id="detail-intro-img" alt="소개글 이미지" />
+          <p class="detail-text" id="detail-intro"></p>
+        </section>
+
+        <section class="detail-section" id="sec-charintro">
+          <h3>캐릭터 소개글</h3>
+          <p class="detail-text" id="detail-charintro"></p>
+        </section>
+
+        <section class="detail-section" id="sec-prompt">
+          <h3>프롬프트 · 기본설정 <button type="button" class="mini-btn" id="copy-prompt-btn">프롬프트 복사</button></h3>
+          <div class="prompt-box" id="detail-prompt"></div>
+        </section>
+
+        <section class="detail-section" id="sec-characters">
+          <h3>프롬프트 · 캐릭터</h3>
+          <div id="detail-characters"></div>
+        </section>
+
+        <section class="detail-section" id="sec-lore">
+          <h3>설정집</h3>
+          <p class="detail-text" id="detail-lore"></p>
+        </section>
+
+        <section class="detail-section" id="sec-episodes">
+          <h3>에피소드</h3>
+          <div id="detail-episodes"></div>
+        </section>
+
+        <p class="detail-meta" id="detail-meta"></p>
+
+        <div class="readonly-note hidden" id="detail-readonly-note">관리자 보기에서는 수정·삭제할 수 없어요. 작품 주인 계정으로 로그인했을 때만 수정할 수 있어요.</div>
+        <div class="detail-actions" id="detail-actions">
+          <button type="button" class="btn btn-danger-ghost" id="detail-delete-btn">삭제</button>
+          <button type="button" class="btn btn-primary" id="detail-edit-btn">수정하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 작품 편집 ================= -->
+    <div id="sheet-editor" class="sheet hidden" role="dialog" aria-modal="true" aria-label="작품 편집">
+      <div class="sheet-bar">
+        <button type="button" class="icon-btn" id="editor-back" aria-label="취소하고 돌아가기">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <span class="title" id="editor-title">새 작품</span>
+        <button type="button" class="mini-btn" id="editor-save-btn" style="border-color:var(--purple);padding:7px 18px;font-size:14px">저장</button>
+      </div>
+      <form class="editor-body" id="editor-form" novalidate>
+
+        <!-- 표지 · 소개 -->
+        <div class="editor-group">
+          <h3><span class="g-tag">소개</span> 표지 · 소개</h3>
+          <p class="g-desc">목록과 작품 페이지에서 사람들이 보는 부분이에요. AI챗에는 적용되지 않아요.</p>
+          <div class="field">
+            <label>표지 사진</label>
+            <div class="cover-preview" id="cover-preview"></div>
+            <div class="img-btns">
+              <label class="file-label" for="cover-file">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+                사진 올리기
+              </label>
+              <input type="file" id="cover-file" accept="image/*" class="hidden" />
+              <button type="button" class="mini-btn danger hidden" id="cover-remove-btn">표지 지우기</button>
+            </div>
+            <input type="url" class="input" id="f-cover-url" placeholder="또는 표지 이미지 주소 https://…" />
+          </div>
+          <div class="field">
+            <label for="f-short">짧은 소개</label>
+            <input type="text" class="input" id="f-short" placeholder="예: 복숭아향 가득한 시골마을 그리고 소꿉친구" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="f-tags">해시태그<span class="hint">쉼표로 구분, 예: 오메가버스, 시골, 소꿉친구</span></label>
+            <input type="text" class="input" id="f-tags" placeholder="태그1, 태그2, 태그3" maxlength="200" />
+          </div>
+          <div class="field">
+            <label for="f-intro">소개글</label>
+            <textarea class="textarea" id="f-intro" rows="5" placeholder="작품 페이지에 보일 소개글을 적어주세요" maxlength="6000"></textarea>
+          </div>
+          <div class="field">
+            <label>소개글 사진<span class="hint">소개글에 함께 보일 사진 (선택)</span></label>
+            <div class="cover-preview hidden" id="introimg-preview" style="aspect-ratio:16/9"></div>
+            <div class="img-btns">
+              <label class="file-label" for="introimg-file">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+                사진 올리기
+              </label>
+              <input type="file" id="introimg-file" accept="image/*" class="hidden" />
+              <button type="button" class="mini-btn danger hidden" id="introimg-remove-btn">사진 지우기</button>
+            </div>
+            <input type="url" class="input" id="f-introimg-url" placeholder="또는 이미지 주소 https://…" />
+          </div>
+          <div class="field">
+            <label for="f-charintro">캐릭터 소개글</label>
+            <textarea class="textarea" id="f-charintro" rows="4" placeholder="등장 캐릭터를 소개하는 글을 적어주세요" maxlength="6000"></textarea>
+          </div>
+        </div>
+
+        <!-- 프롬프트 · 기본설정 -->
+        <div class="editor-group">
+          <h3><span class="g-tag">프롬프트</span> 기본설정</h3>
+          <p class="g-desc">AI챗에 적용되는 작품의 기본 설정이에요.</p>
+          <div class="field">
+            <label for="f-title">제목 *</label>
+            <input type="text" class="input" id="f-title" placeholder="예: 네가 돌아오면 여름" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="f-promptdesc">설명</label>
+            <textarea class="textarea" id="f-promptdesc" rows="5" placeholder="세계관, 배경, 관계 등 기본 설정을 적어주세요" maxlength="8000"></textarea>
+          </div>
+        </div>
+
+        <!-- 프롬프트 · 캐릭터 -->
+        <div class="editor-group">
+          <h3><span class="g-tag">프롬프트</span> 캐릭터</h3>
+          <p class="g-desc">기본 1명, 필요한 만큼 추가할 수 있어요. 사진도 넣을 수 있어요.</p>
+          <div id="char-rows"></div>
+          <button type="button" class="add-row-btn" id="add-char-btn">+ 캐릭터 추가</button>
+        </div>
+
+        <!-- 설정집 -->
+        <div class="editor-group">
+          <h3><span class="g-tag">설정집</span> 설정집</h3>
+          <div class="field">
+            <textarea class="textarea" id="f-lore" rows="6" placeholder="작품의 상세 설정을 자유롭게 적어주세요" maxlength="12000"></textarea>
+          </div>
+        </div>
+
+        <!-- 에피소드 -->
+        <div class="editor-group">
+          <h3><span class="g-tag">에피소드</span> 에피소드</h3>
+          <p class="g-desc">에피소드를 추가해 작품 안에 모아둘 수 있어요.</p>
+          <div id="ep-rows"></div>
+          <button type="button" class="add-row-btn" id="add-ep-btn">+ 에피소드 추가</button>
+        </div>
+
+        <p class="error-text" id="editor-error"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="editor-submit-btn" style="min-height:52px;font-size:16px">저장하기</button>
+      </form>
+    </div>
+
+    <!-- ================= 삭제 확인 모달 ================= -->
+    <div id="modal-delete" class="modal-back hidden">
+      <div class="modal" role="alertdialog" aria-labelledby="delete-modal-title">
+        <h3 id="delete-modal-title">이 작품을 삭제할까요?</h3>
+        <p>삭제하면 되돌릴 수 없어요. 다른 기기에서도 함께 사라져요.</p>
+        <div class="modal-btns">
+          <button type="button" class="btn btn-ghost" id="delete-cancel-btn">취소</button>
+          <button type="button" class="btn btn-danger" id="delete-confirm-btn">삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+    <script>
+      "use strict";
+
+      /* ============================================================
+         Firebase 프로젝트 gaein-saiteu 의 설정값 (코드에 직접 포함)
+         설정 화면 없이 바로 로그인 화면이 뜹니다.
+      ============================================================ */
+      var FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDxzJ0wAQQaZrE1qJGD036zhz8DbiwPJEE",
+        authDomain: "gaein-saiteu.firebaseapp.com",
+        projectId: "gaein-saiteu",
+        storageBucket: "gaein-saiteu.firebasestorage.app",
+        messagingSenderId: "599178660668",
+        appId: "1:599178660668:web:e6031cc018095e37b8ec39"
+      };
+      var ADMIN_EMAIL = "ksmath1900574@gmail.com";
+      var FIRESTORE_RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isAdmin() {\n      return request.auth != null\n        && request.auth.token.email == 'ksmath1900574@gmail.com';\n    }\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n      allow read: if isAdmin();\n    }\n    match /{path=**}/works/{workId} {\n      allow read: if isAdmin();\n    }\n  }\n}";
+      var auth = null, db = null, currentUser = null;
+      var works = [];
+      var adminWorks = [];
+      var unsubscribe = null;
+      var unsubscribeAdmin = null;
+      var previewMode = false;
+      var signupMode = false;
+      var currentNickname = "";
+      var pendingSignupNickname = "";
+      var adminProfiles = {}; /* uid -> nickname (관리자: 주인 프로필 닉네임) */
+      var unsubscribeProfile = null;
+      var editingId = null;
+      var detailId = null;
+      var detailFromAdmin = false;
+      var detailAdminWork = null;
+      var editorCover = "";      // 표지: dataURL 또는 URL
+      var editorIntroImg = "";   // 소개글 사진: dataURL 또는 URL
+      var editorChars = [];      // [{name, desc, image}]
+      var editorEps = [];        // [{title, content}]
+      var toastTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function hasText(v) { return !!(v && String(v).trim()); }
+
+      function isAdminUser() {
+        return !!(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      }
+
+      function emailPrefix(email) {
+        var e = String(email || "").trim();
+        var at = e.indexOf("@");
+        return at > 0 ? e.slice(0, at) : (e || "");
+      }
+      function defaultNicknameFor(user) {
+        if (!user) return "사용자";
+        if (user.displayName && String(user.displayName).trim()) return String(user.displayName).trim();
+        return emailPrefix(user.email) || "사용자";
+      }
+      /* 화면 표시 이름: 닉네임 우선, 없으면 이메일 앞부분 */
+      function ownerDisplayName(w) {
+        if (!w) return "";
+        var uid = w._ownerUid || w.ownerUid || "";
+        if (uid && adminProfiles[uid]) return adminProfiles[uid];
+        if (currentUser && uid && uid === currentUser.uid && currentNickname) return currentNickname;
+        if (w.ownerName && String(w.ownerName).trim()) return String(w.ownerName).trim();
+        if (w.ownerEmail) return emailPrefix(w.ownerEmail) || w.ownerEmail;
+        if (uid && currentUser && uid === currentUser.uid) return defaultNicknameFor(currentUser);
+        if (uid) return "UID " + uid.slice(0, 8);
+        return "이름 없음";
+      }
+      function ownerLabel(w) {
+        return ownerDisplayName(w);
+      }
+      function myDisplayName() {
+        return currentNickname || defaultNicknameFor(currentUser);
+      }
+      /* 프로필 문서: users/{uid}/profile/main (nickname 필드) — 기존 규칙 /users/{userId}/{document=**} 로 본인 쓰기·관리자 읽기가 허용돼요 */
+      function profileRef(uid) {
+        return db.collection("users").doc(uid).collection("profile").doc("main");
+      }
+      function applyNicknameUI() {
+        if (!currentUser && !previewMode) return;
+        var name = previewMode ? "미리보기" : myDisplayName();
+        var initial = (name || "?").trim().charAt(0).toUpperCase() || "?";
+        var appAv = $("appbar-avatar"); if (appAv) appAv.textContent = initial;
+        var myAv = $("my-avatar"); if (myAv) myAv.textContent = initial;
+        var nameEl = $("my-name");
+        if (nameEl && nameEl.childNodes[0]) nameEl.childNodes[0].textContent = name + " ";
+        else if (nameEl) nameEl.textContent = name;
+        var nickInput = $("my-nickname-input");
+        if (nickInput && document.activeElement !== nickInput) nickInput.value = previewMode ? "" : (currentNickname || "");
+      }
+      function ensureProfile(user, preferredNickname) {
+        if (!db || !user) { currentNickname = (preferredNickname || "").trim() || defaultNicknameFor(user); return Promise.resolve(currentNickname); }
+        var pref = (preferredNickname || "").trim();
+        var ref = profileRef(user.uid);
+        return ref.get().then(function (doc) {
+          if (doc.exists && doc.data() && doc.data().nickname && String(doc.data().nickname).trim()) {
+            currentNickname = String(doc.data().nickname).trim();
+            return currentNickname;
+          }
+          var nick = pref || defaultNicknameFor(user);
+          currentNickname = nick;
+          return ref.set({
+            nickname: nick,
+            email: user.email || "",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true }).then(function () { return nick; }).catch(function () { return nick; });
+        }).catch(function () {
+          currentNickname = pref || defaultNicknameFor(user);
+          return currentNickname;
+        }).then(function (nick) {
+          if (user.updateProfile && user.displayName !== nick) {
+            user.updateProfile({ displayName: nick }).catch(function () {});
+          }
+          applyNicknameUI();
+          return nick;
+        });
+      }
+      function startProfileListener() {
+        stopProfileListener();
+        if (!db || !currentUser) return;
+        try {
+          unsubscribeProfile = profileRef(currentUser.uid).onSnapshot(function (doc) {
+            if (doc.exists && doc.data() && doc.data().nickname && String(doc.data().nickname).trim()) {
+              var nick = String(doc.data().nickname).trim();
+              if (nick !== currentNickname) { currentNickname = nick; applyNicknameUI(); renderAdminGrid(); }
+            }
+          }, function () { /* 프로필 실시간 동기화 실패는 무시 (진입 시 get으로 이미 불러옴) */ });
+        } catch (e) { /* 무시 */ }
+      }
+      function stopProfileListener() {
+        if (unsubscribeProfile) { unsubscribeProfile(); unsubscribeProfile = null; }
+      }
+      function fetchAdminProfiles() {
+        if (!isAdminUser() || !db) return;
+        var seen = {};
+        adminWorks.forEach(function (w) {
+          var uid = w._ownerUid || w.ownerUid || "";
+          if (!uid || seen[uid]) return;
+          seen[uid] = 1;
+          if (adminProfiles[uid]) return;
+          if (currentUser && uid === currentUser.uid && currentNickname) { adminProfiles[uid] = currentNickname; return; }
+          adminProfiles[uid] = ""; /* 조회 중 표시 (중복 조회 방지) */
+          profileRef(uid).get().then(function (doc) {
+            if (doc.exists && doc.data() && doc.data().nickname) {
+              adminProfiles[uid] = String(doc.data().nickname).trim();
+            } else {
+              delete adminProfiles[uid];
+            }
+            renderAdminGrid();
+          }).catch(function () { delete adminProfiles[uid]; });
+        });
+      }
+
+      function ownerShort(w) {
+        var label = ownerLabel(w);
+        if (label.indexOf("UID ") === 0 && label.length > 18) return "UID " + label.slice(4, 12) + "…";
+        return label;
+      }
+
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+
+      function showScreen(name) {
+        ["loading", "login", "app"].forEach(function (n) {
+          $("screen-" + n).classList.toggle("hidden", n !== name);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      /* ---------------- Firebase 초기화 ---------------- */
+
+      function initFirebase(cfg) {
+        if (typeof firebase === "undefined") {
+          showScreen("login");
+          $("login-error").textContent = "Firebase 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
+          return false;
+        }
+        try {
+          if (firebase.apps && firebase.apps.length) {
+            try { firebase.app().delete(); } catch (e) { /* 무시 */ }
+          }
+          firebase.initializeApp(cfg);
+        } catch (e) {
+          showScreen("login");
+          $("login-error").textContent = "Firebase 연결에 실패했어요: " + e.message;
+          return false;
+        }
+        auth = firebase.auth();
+        db = firebase.firestore();
+
+        auth.getRedirectResult().catch(function (err) {
+          if (err && err.code) $("login-error").textContent = authErrorText(err);
+        });
+
+        auth.onAuthStateChanged(function (user) {
+          currentUser = user;
+          if (user) {
+            previewMode = false;
+            enterApp();
+          } else if (!previewMode) {
+            currentNickname = "";
+            adminProfiles = {};
+            stopProfileListener();
+            stopWorksListener();
+            stopAdminListener();
+            adminWorks = [];
+            showScreen("login");
+          }
+        });
+        return true;
+      }
+
+      function authErrorText(err) {
+        var map = {
+          "auth/invalid-email": "이메일 형식이 올바르지 않아요.",
+          "auth/user-not-found": "가입되지 않은 이메일이에요. 회원가입을 먼저 해주세요.",
+          "auth/wrong-password": "비밀번호가 맞지 않아요.",
+          "auth/invalid-credential": "이메일이나 비밀번호가 맞지 않아요.",
+          "auth/email-already-in-use": "이미 가입된 이메일이에요. 로그인해 주세요.",
+          "auth/weak-password": "비밀번호는 6자 이상이어야 해요.",
+          "auth/popup-closed-by-user": "로그인 창이 닫혔어요. 다시 시도해 주세요.",
+          "auth/popup-blocked": "팝업이 차단됐어요. 팝업을 허용하고 다시 시도해 주세요.",
+          "auth/unauthorized-domain": "이 도메인이 Firebase 승인 도메인에 없어요. Authentication → 설정 → 승인된 도메인에 현재 도메인을 추가해 주세요.",
+          "auth/operation-not-allowed": "이 로그인 방법이 켜져 있지 않아요. Firebase 콘솔의 Authentication → Sign-in method에서 사용 설정해 주세요.",
+          "auth/network-request-failed": "네트워크 오류예요. 연결을 확인하고 다시 시도해 주세요.",
+          "auth/too-many-requests": "시도가 너무 많아요. 잠시 후 다시 시도해 주세요."
+        };
+        return map[err.code] || ("로그인에 실패했어요. (" + (err.code || err.message) + ")");
+      }
+
+      /* ---------------- 로그인 ---------------- */
+
+      function doGoogleLogin() {
+        if (!auth) return;
+        $("login-error").textContent = "";
+        var provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider).catch(function (err) {
+          if (err.code === "auth/popup-blocked" ||
+              err.code === "auth/operation-not-supported-in-this-environment" ||
+              err.code === "auth/cancelled-popup-request") {
+            auth.signInWithRedirect(provider).catch(function (e2) {
+              $("login-error").textContent = authErrorText(e2);
+            });
+          } else {
+            $("login-error").textContent = authErrorText(err);
+          }
+        });
+      }
+
+      function doEmailSubmit(ev) {
+        ev.preventDefault();
+        if (!auth) return;
+        var email = $("email-input").value.trim();
+        var pw = $("password-input").value;
+        $("login-error").textContent = "";
+        if (!email || !pw) { $("login-error").textContent = "이메일과 비밀번호를 입력해 주세요."; return; }
+        var btn = $("email-submit-btn");
+        btn.disabled = true;
+        var done = function () { btn.disabled = false; };
+        var fail = function (err) { $("login-error").textContent = authErrorText(err); done(); };
+        if (signupMode) {
+          /* 회원가입 닉네임: 비우면 ensureProfile에서 이메일 앞부분으로 자동 설정 */
+          var nickEl = $("nickname-input");
+          pendingSignupNickname = nickEl ? nickEl.value.trim() : "";
+          auth.createUserWithEmailAndPassword(email, pw).then(done).catch(function (err) { pendingSignupNickname = ""; fail(err); });
+        } else {
+          pendingSignupNickname = "";
+          auth.signInWithEmailAndPassword(email, pw).then(done).catch(fail);
+        }
+      }
+
+      function setSignupMode(on) {
+        signupMode = on;
+        var nf = $("nickname-field");
+        if (nf) nf.classList.toggle("hidden", !on);
+        $("email-submit-btn").textContent = on ? "회원가입하고 시작하기" : "이메일로 로그인";
+        $("toggle-signup-btn").innerHTML = on
+          ? "이미 계정이 있어요 — <strong>로그인</strong>"
+          : "계정이 없어요 — <strong>회원가입</strong>";
+        $("password-input").setAttribute("autocomplete", on ? "new-password" : "current-password");
+        $("login-error").textContent = "";
+      }
+
+      /* ---------------- 앱 진입 / 작품 동기화 ---------------- */
+
+      function enterApp() {
+        showScreen("app");
+        switchTab("home");
+        /* 닉네임 우선 표시: 일단 기본값(구글 이름/이메일 앞부분)으로 보여주고, 프로필을 불러오면 닉네임으로 교체 */
+        currentNickname = currentNickname || defaultNicknameFor(currentUser);
+        applyNicknameUI();
+        var badge = $("my-admin-badge");
+        var admin = isAdminUser();
+        badge.classList.toggle("hidden", !admin);
+        $("my-admin-box").classList.toggle("hidden", !admin);
+        $("nav-admin").classList.toggle("hidden", !admin);
+        $("my-email").textContent = currentUser.email || "";
+        /* 프로필(users/{uid}/profile) 불러오기/생성 — 회원가입 닉네임·구글 이름·이메일 앞부분 순 */
+        var pref = pendingSignupNickname;
+        pendingSignupNickname = "";
+        ensureProfile(currentUser, pref).then(function () {
+          applyNicknameUI();
+          startProfileListener();
+          if (isAdminUser()) renderAdminGrid();
+        });
+        startProfileListener();
+        startWorksListener();
+        if (admin) startAdminListener();
+        else { stopAdminListener(); adminWorks = []; }
+      }
+
+      function worksRef() {
+        return db.collection("users").doc(currentUser.uid).collection("works");
+      }
+
+      function startWorksListener() {
+        stopWorksListener();
+        $("grid-spinner").classList.remove("hidden");
+        unsubscribe = worksRef()
+          .orderBy("updatedAt", "desc")
+          .onSnapshot(function (snap) {
+            $("grid-spinner").classList.add("hidden");
+            works = [];
+            snap.forEach(function (doc) {
+              var d = doc.data();
+              d.id = doc.id;
+              works.push(d);
+            });
+            renderGrid();
+            if (!detailFromAdmin && detailId && !$("sheet-detail").classList.contains("hidden")) {
+              var cur = findWork(detailId);
+              if (cur) fillDetail(cur); else closeDetail();
+            }
+          }, function (err) {
+            $("grid-spinner").classList.add("hidden");
+            if (err.code === "permission-denied") {
+              toast("Firestore 권한이 거부됐어요. Firebase 콘솔의 보안 규칙(users/{uid} 본인만 허용)을 확인해 주세요.");
+            } else {
+              toast("작품을 불러오지 못했어요: " + err.message);
+            }
+          });
+      }
+
+      function stopWorksListener() {
+        if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      }
+
+      function stopAdminListener() {
+        if (unsubscribeAdmin) { unsubscribeAdmin(); unsubscribeAdmin = null; }
+      }
+
+      function startAdminListener() {
+        if (!isAdminUser() || !db) return;
+        stopAdminListener();
+        var spinner = $("admin-grid-spinner");
+        if (spinner) spinner.classList.remove("hidden");
+        // collectionGroup으로 users/{uid}/works 전체 조회 (순서는 클라이언트에서 정렬해 인덱스 요구를 피함)
+        unsubscribeAdmin = db.collectionGroup("works").onSnapshot(function (snap) {
+          if (spinner) spinner.classList.add("hidden");
+          $("admin-permission-box").classList.add("hidden");
+          adminWorks = [];
+          snap.forEach(function (doc) {
+            var d = doc.data();
+            d.id = doc.id;
+            // 주인 UID는 경로 users/{uid}/works/{id} 에서 추출
+            try {
+              var parentUserDoc = doc.ref.parent && doc.ref.parent.parent;
+              d._ownerUid = parentUserDoc ? parentUserDoc.id : (d.ownerUid || "");
+            } catch (e) { d._ownerUid = d.ownerUid || ""; }
+            if (!d.ownerUid && d._ownerUid) d.ownerUid = d._ownerUid;
+            adminWorks.push(d);
+          });
+          // updatedAt 내림차순 정렬 (없으면 뒤로)
+          adminWorks.sort(function (a, b) {
+            var ta = a.updatedAt && a.updatedAt.toMillis ? a.updatedAt.toMillis() : (a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0);
+            var tb = b.updatedAt && b.updatedAt.toMillis ? b.updatedAt.toMillis() : (b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0);
+            return tb - ta;
+          });
+          renderAdminGrid();
+          fetchAdminProfiles();
+          // 관리자 상세 열려 있으면 최신 내용으로 갱신
+          if (detailFromAdmin && detailAdminWork && !$("sheet-detail").classList.contains("hidden")) {
+            var curA = findAdminWork(detailAdminWork._adminKey);
+            if (curA) { detailAdminWork = curA; fillDetail(curA); }
+          }
+        }, function (err) {
+          if (spinner) spinner.classList.add("hidden");
+          var box = $("admin-permission-box");
+          box.classList.remove("hidden");
+          var errEl = $("admin-permission-error");
+          if (err.code === "permission-denied" || err.code === "failed-precondition") {
+            errEl.textContent = "지금 규칙으로는 전체 작품을 읽을 수 없어요 (" + (err.code || "") + "). 위 규칙을 Firestore에 게시한 뒤 ‘다시 불러오기’를 눌러주세요.";
+          } else {
+            errEl.textContent = "전체 작품을 불러오지 못했어요: " + err.message;
+          }
+          // 빈 그리드로 두지 않고 안내 박스만 표시
+          $("admin-work-grid").innerHTML = "";
+          $("admin-work-count").textContent = "";
+          $("admin-empty-state").classList.add("hidden");
+        });
+      }
+
+      function adminKey(w) {
+        return (w._ownerUid || w.ownerUid || "") + "__" + w.id;
+      }
+
+      function findAdminWork(key) {
+        for (var i = 0; i < adminWorks.length; i++) if (adminKey(adminWorks[i]) === key) return adminWorks[i];
+        return null;
+      }
+
+      function findWork(id) {
+        for (var i = 0; i < works.length; i++) if (works[i].id === id) return works[i];
+        return null;
+      }
+
+      /* ---------------- 작품 카드 그리드 ---------------- */
+
+      function filteredWorks() {
+        var q = $("search-input").value.trim().toLowerCase();
+        if (!q) return works;
+        return works.filter(function (w) {
+          if ((w.title || "").toLowerCase().indexOf(q) >= 0) return true;
+          if ((w.shortIntro || "").toLowerCase().indexOf(q) >= 0) return true;
+          var tags = w.tags || [];
+          for (var i = 0; i < tags.length; i++) if (tags[i].toLowerCase().indexOf(q) >= 0) return true;
+          var chars = w.characters || [];
+          for (var j = 0; j < chars.length; j++) {
+            if ((chars[j].name || "").toLowerCase().indexOf(q) >= 0) return true;
+          }
+          return false;
+        });
+      }
+
+      function chipsHtml(tags, max) {
+        var list = (tags || []).slice(0, max);
+        var html = list.map(function (t) { return '<span class="chip">#' + esc(t) + "</span>"; }).join("");
+        if ((tags || []).length > max) html += '<span class="chip more">+' + (tags.length - max) + "</span>";
+        return html;
+      }
+
+      function renderGrid() {
+        var list = filteredWorks();
+        var grid = $("work-grid");
+        $("work-count").textContent = works.length ? works.length + "개" : "";
+        grid.innerHTML = list.map(function (w) {
+          var firstLine = (w.shortIntro || "").split("\n")[0];
+          var thumb = w.cover
+            ? '<img src="' + esc(w.cover) + '" alt="' + esc(w.title || "작품") + ' 표지" loading="lazy" />'
+            : '<div class="thumb-fallback" aria-hidden="true">' + esc((w.title || "?").charAt(0)) + "</div>";
+          return '<button type="button" class="work-card" data-id="' + esc(w.id) + '">' +
+            '<div class="thumb">' + thumb + "</div>" +
+            '<div class="card-body">' +
+              '<p class="name">' + esc(w.title || "제목 없음") + "</p>" +
+              chipsHtml(w.tags, 3) +
+              '<p class="intro">' + esc(firstLine || "짧은 소개가 아직 없어요") + "</p>" +
+            "</div></button>";
+        }).join("");
+
+        var cards = grid.querySelectorAll(".work-card");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].addEventListener("click", function () { openDetail(this.getAttribute("data-id")); });
+        }
+
+        var searching = $("search-input").value.trim().length > 0;
+        var showEmpty = list.length === 0;
+        $("empty-state").classList.toggle("hidden", !showEmpty);
+        if (showEmpty) {
+          $("empty-title").textContent = searching ? "검색 결과가 없어요" : "아직 저장한 작품이 없어요";
+          $("empty-desc").textContent = searching
+            ? "다른 제목이나 태그로 검색해 보세요."
+            : "아래 + 버튼을 눌러 첫 작품을 만들어보세요.";
+          $("empty-add-btn").classList.toggle("hidden", searching);
+        }
+      }
+
+      /* ---------------- 관리자: 전체 작품 그리드 ---------------- */
+
+      function filteredAdminWorks() {
+        var input = $("admin-search-input");
+        var q = input ? input.value.trim().toLowerCase() : "";
+        if (!q) return adminWorks;
+        return adminWorks.filter(function (w) {
+          if ((w.title || "").toLowerCase().indexOf(q) >= 0) return true;
+          if ((w.shortIntro || "").toLowerCase().indexOf(q) >= 0) return true;
+          if ((w.ownerEmail || "").toLowerCase().indexOf(q) >= 0) return true;
+          if (ownerDisplayName(w).toLowerCase().indexOf(q) >= 0) return true;
+          if ((w._ownerUid || "").toLowerCase().indexOf(q) >= 0) return true;
+          if ((w.ownerUid || "").toLowerCase().indexOf(q) >= 0) return true;
+          var tags = w.tags || [];
+          for (var i = 0; i < tags.length; i++) if (tags[i].toLowerCase().indexOf(q) >= 0) return true;
+          return false;
+        });
+      }
+
+      function renderAdminGrid() {
+        if (!isAdminUser()) return;
+        var grid = $("admin-work-grid");
+        if (!grid) return;
+        var list = filteredAdminWorks();
+        // 서로 다른 주인 수
+        var owners = {};
+        adminWorks.forEach(function (w) { owners[w._ownerUid || w.ownerUid || "?"] = 1; });
+        var ownerCount = Object.keys(owners).length;
+        $("admin-work-count").textContent = adminWorks.length ? adminWorks.length + "개 · " + ownerCount + "명" : "";
+        grid.innerHTML = list.map(function (w) {
+          var firstLine = (w.shortIntro || "").split("\n")[0];
+          var thumb = w.cover
+            ? '<img src="' + esc(w.cover) + '" alt="' + esc(w.title || "작품") + ' 표지" loading="lazy" />'
+            : '<div class="thumb-fallback" aria-hidden="true">' + esc((w.title || "?").charAt(0)) + "</div>";
+          var isMine = currentUser && (w._ownerUid === currentUser.uid || w.ownerUid === currentUser.uid);
+          var ownerSub = (w.ownerEmail && ownerDisplayName(w) !== w.ownerEmail) ? " · " + w.ownerEmail : "";
+          var ownerHtml = '<div class="owner-line"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.5-5 7-5s6.2 1.6 7 5"/></svg><span>' + esc(ownerDisplayName(w)) + esc(ownerSub) + (isMine ? " (내 작품)" : "") + "</span></div>";
+          return '<button type="button" class="work-card" data-admin-key="' + esc(adminKey(w)) + '">' +
+            '<div class="thumb">' + thumb + "</div>" +
+            '<div class="card-body">' +
+              '<p class="name">' + esc(w.title || "제목 없음") + "</p>" +
+              chipsHtml(w.tags, 3) +
+              '<p class="intro">' + esc(firstLine || "짧은 소개가 아직 없어요") + "</p>" +
+              ownerHtml +
+            "</div></button>";
+        }).join("");
+
+        var cards = grid.querySelectorAll(".work-card");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].addEventListener("click", function () { openAdminDetail(this.getAttribute("data-admin-key")); });
+        }
+
+        var searching = $("admin-search-input") && $("admin-search-input").value.trim().length > 0;
+        var showEmpty = list.length === 0 && $("admin-permission-box").classList.contains("hidden");
+        $("admin-empty-state").classList.toggle("hidden", !showEmpty);
+        if (showEmpty) {
+          $("admin-empty-title").textContent = searching ? "검색 결과가 없어요" : "아직 저장된 작품이 없어요";
+          $("admin-empty-desc").textContent = searching
+            ? "다른 제목, 태그, 이메일로 검색해 보세요."
+            : "사용자들이 작품을 저장하면 여기에 모두 보여요.";
+        }
+      }
+
+      function openAdminDetail(key) {
+        var w = findAdminWork(key);
+        if (!w) return;
+        detailFromAdmin = true;
+        detailAdminWork = w;
+        detailAdminWork._adminKey = key;
+        detailId = null;
+        fillDetail(w);
+        $("sheet-detail").classList.remove("hidden");
+        $("sheet-detail").scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+
+      /* ---------------- 상세 ---------------- */
+
+      function openDetail(id) {
+        var w = findWork(id);
+        if (!w) return;
+        detailFromAdmin = false;
+        detailAdminWork = null;
+        detailId = id;
+        fillDetail(w);
+        $("sheet-detail").classList.remove("hidden");
+        $("sheet-detail").scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDetail() {
+        detailId = null;
+        detailFromAdmin = false;
+        detailAdminWork = null;
+        $("sheet-detail").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      function fmtDate(ts) {
+        if (!ts || !ts.toDate) return "";
+        var d = ts.toDate();
+        return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+      }
+
+      function buildPromptText(w) {
+        var parts = [];
+        parts.push("[기본설정]");
+        parts.push("제목: " + (w.title || ""));
+        if (hasText(w.promptDesc)) parts.push("설명: " + w.promptDesc);
+        var chars = (w.characters || []).filter(function (c) { return hasText(c.name) || hasText(c.desc); });
+        chars.forEach(function (c, i) {
+          parts.push("");
+          parts.push("[캐릭터 " + (i + 1) + "]");
+          if (hasText(c.name)) parts.push("이름: " + c.name);
+          if (hasText(c.desc)) parts.push("설명: " + c.desc);
+        });
+        if (hasText(w.lore)) { parts.push(""); parts.push("[설정집]"); parts.push(w.lore); }
+        return parts.join("\n");
+      }
+
+      function fillDetail(w) {
+        $("detail-title").textContent = w.title || "";
+        // 관리자 보기 배너 + 수정/삭제 제어: 관리자 탭에서 열면 읽기 전용
+        var banner = $("detail-owner-banner");
+        var actions = $("detail-actions");
+        var readonlyNote = $("detail-readonly-note");
+        if (detailFromAdmin) {
+          banner.classList.remove("hidden");
+          var ownerParts = [];
+          ownerParts.push(ownerDisplayName(w));
+          if (w.ownerEmail) ownerParts.push(w.ownerEmail);
+          if (w.ownerUid || w._ownerUid) ownerParts.push("UID: " + (w.ownerUid || w._ownerUid));
+          $("detail-owner-text").textContent = ownerParts.join(" · ");
+          actions.classList.add("hidden");
+          readonlyNote.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+          actions.classList.remove("hidden");
+          readonlyNote.classList.add("hidden");
+        }
+        $("detail-name").textContent = w.title || "제목 없음";
+        $("detail-hero").innerHTML = w.cover
+          ? '<img src="' + esc(w.cover) + '" alt="' + esc(w.title || "작품") + ' 표지" />'
+          : '<div class="thumb-fallback" aria-hidden="true">' + esc((w.title || "?").charAt(0)) + "</div>";
+
+        /* 표지 아래: 짧은 소개 → 해시태그 (참고 이미지 순서) */
+        var shortEl = $("detail-short");
+        shortEl.textContent = w.shortIntro || "";
+        shortEl.classList.toggle("hidden", !hasText(w.shortIntro));
+        var tagsEl = $("detail-tags");
+        tagsEl.innerHTML = (w.tags || []).map(function (t) { return "<span>#" + esc(t) + "</span>"; }).join("");
+        tagsEl.classList.toggle("hidden", !(w.tags && w.tags.length));
+
+        /* 소개글 (+사진) */
+        var hasIntro = hasText(w.intro) || hasText(w.introImage);
+        $("sec-intro").classList.toggle("hidden", !hasIntro);
+        var introImg = $("detail-intro-img");
+        if (hasText(w.introImage)) {
+          introImg.src = w.introImage;
+          introImg.classList.remove("hidden");
+        } else {
+          introImg.removeAttribute("src");
+          introImg.classList.add("hidden");
+        }
+        var introText = $("detail-intro");
+        introText.textContent = w.intro || "";
+        introText.classList.toggle("hidden", !hasText(w.intro));
+
+        /* 캐릭터 소개글 */
+        $("sec-charintro").classList.toggle("hidden", !hasText(w.charIntro));
+        if (hasText(w.charIntro)) $("detail-charintro").textContent = w.charIntro;
+
+        /* 프롬프트 · 기본설정 */
+        $("sec-prompt").classList.toggle("hidden", !hasText(w.promptDesc));
+        if (hasText(w.promptDesc)) $("detail-prompt").textContent = w.promptDesc;
+
+        /* 프롬프트 · 캐릭터 */
+        var chars = (w.characters || []).filter(function (c) {
+          return hasText(c.name) || hasText(c.desc) || hasText(c.image);
+        });
+        $("sec-characters").classList.toggle("hidden", chars.length === 0);
+        $("detail-characters").innerHTML = chars.map(function (c) {
+          var photo = hasText(c.image)
+            ? '<img class="c-photo" src="' + esc(c.image) + '" alt="' + esc(c.name || "캐릭터") + ' 사진" />'
+            : '<div class="c-photo-fallback" aria-hidden="true">' + esc((c.name || "?").charAt(0)) + "</div>";
+          return '<div class="char-item">' + photo +
+            '<div><p class="c-name">' + esc(c.name || "이름 없음") + "</p>" +
+            '<p class="c-desc">' + esc(c.desc || "") + "</p></div></div>";
+        }).join("");
+
+        /* 설정집 */
+        $("sec-lore").classList.toggle("hidden", !hasText(w.lore));
+        if (hasText(w.lore)) $("detail-lore").textContent = w.lore;
+
+        /* 에피소드 */
+        var eps = (w.episodes || []).filter(function (e) { return hasText(e.title) || hasText(e.content); });
+        $("sec-episodes").classList.toggle("hidden", eps.length === 0);
+        $("detail-episodes").innerHTML = eps.map(function (e, i) {
+          return '<div class="ep-item"><p class="e-title"><span class="e-num">EP.' + (i + 1) + "</span>" +
+            esc(e.title || "제목 없음") + '</p><p class="e-content">' + esc(e.content || "") + "</p></div>";
+        }).join("");
+
+        var meta = [];
+        if (detailFromAdmin) meta.push("주인 " + ownerDisplayName(w));
+        if (w.createdAt) meta.push("만든 날 " + fmtDate(w.createdAt));
+        if (w.updatedAt) meta.push("마지막 수정 " + fmtDate(w.updatedAt));
+        $("detail-meta").textContent = meta.join(" · ");
+      }
+
+      /* ---------------- 편집: 이미지 처리 ---------------- */
+
+      function processImageFile(file, maxDim, cb) {
+        if (!file) return;
+        if (file.size > 8 * 1024 * 1024) { toast("이미지가 너무 커요. 8MB 이하로 올려주세요."); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            cb(canvas.toDataURL("image/jpeg", 0.85));
+          };
+          img.onerror = function () { toast("이미지를 읽지 못했어요."); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderCoverPreview() {
+        var pv = $("cover-preview");
+        if (editorCover) {
+          pv.innerHTML = '<img src="' + esc(editorCover) + '" alt="표지 미리보기" />';
+        } else {
+          pv.innerHTML = '<div class="cover-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.6 1.6 0 0 0-2.3 0L6 19.6"/></svg>표지 사진 없음</div>';
+        }
+        $("cover-remove-btn").classList.toggle("hidden", !editorCover);
+      }
+
+      function renderIntroImgPreview() {
+        var pv = $("introimg-preview");
+        if (editorIntroImg) {
+          pv.innerHTML = '<img src="' + esc(editorIntroImg) + '" alt="소개글 사진 미리보기" />';
+          pv.classList.remove("hidden");
+        } else {
+          pv.innerHTML = "";
+          pv.classList.add("hidden");
+        }
+        $("introimg-remove-btn").classList.toggle("hidden", !editorIntroImg);
+      }
+
+      /* ---------------- 편집: 캐릭터 / 에피소드 행 ---------------- */
+
+      function charRowHtml(c, idx) {
+        var photoBg = c.image ? ' style="background-image:url(&quot;' + esc(String(c.image).replace(/"/g, "%22")) + '&quot;)"' : "";
+        var photoTxt = c.image ? "" : esc((c.name || "?").charAt(0));
+        return '<div class="rep-row" data-char-row="' + idx + '">' +
+          '<div class="rep-head"><span class="rep-title">캐릭터 ' + (idx + 1) + "</span>" +
+          '<button type="button" class="mini-btn danger" data-char-remove="' + idx + '">삭제</button></div>' +
+          '<div class="char-photo-row">' +
+            '<div class="char-photo-preview" data-char-photo="' + idx + '"' + photoBg + ">" + photoTxt + "</div>" +
+            '<div class="picker-btns" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">' +
+              '<label class="file-label" for="char-file-' + idx + '">사진 올리기</label>' +
+              '<input type="file" id="char-file-' + idx + '" accept="image/*" class="hidden" data-char-file="' + idx + '" />' +
+              (c.image ? '<button type="button" class="mini-btn danger" data-char-photo-remove="' + idx + '">사진 지우기</button>' : "") +
+            "</div>" +
+          "</div>" +
+          '<div class="field"><label>이름</label>' +
+            '<input type="text" class="input" data-char-name="' + idx + '" value="' + esc(c.name || "") + '" placeholder="캐릭터 이름" maxlength="60" /></div>' +
+          '<div class="field"><label>설명</label>' +
+            '<textarea class="textarea" data-char-desc="' + idx + '" rows="4" placeholder="외형, 성격, 말투 등 캐릭터 설명" maxlength="6000">' + esc(c.desc || "") + "</textarea></div>" +
+        "</div>";
+      }
+
+      function renderCharRows() {
+        var box = $("char-rows");
+        box.innerHTML = editorChars.map(charRowHtml).join("");
+        editorChars.forEach(function (c, idx) {
+          var nameEl = box.querySelector('[data-char-name="' + idx + '"]');
+          var descEl = box.querySelector('[data-char-desc="' + idx + '"]');
+          var fileEl = box.querySelector('[data-char-file="' + idx + '"]');
+          var rmEl = box.querySelector('[data-char-remove="' + idx + '"]');
+          var photoRmEl = box.querySelector('[data-char-photo-remove="' + idx + '"]');
+          if (nameEl) nameEl.addEventListener("input", function () {
+            editorChars[idx].name = this.value;
+            if (!editorChars[idx].image) {
+              var pv = box.querySelector('[data-char-photo="' + idx + '"]');
+              if (pv) pv.textContent = (this.value.trim().charAt(0) || "?");
+            }
+          });
+          if (descEl) descEl.addEventListener("input", function () { editorChars[idx].desc = this.value; });
+          if (fileEl) fileEl.addEventListener("change", function () {
+            var f = this.files && this.files[0];
+            this.value = "";
+            if (f) processImageFile(f, 640, function (url) {
+              editorChars[idx].image = url;
+              renderCharRows();
+            });
+          });
+          if (rmEl) rmEl.addEventListener("click", function () {
+            if (editorChars.length <= 1) {
+              editorChars[0] = { name: "", desc: "", image: "" };
+            } else {
+              editorChars.splice(idx, 1);
+            }
+            renderCharRows();
+          });
+          if (photoRmEl) photoRmEl.addEventListener("click", function () {
+            editorChars[idx].image = "";
+            renderCharRows();
+          });
+        });
+      }
+
+      function epRowHtml(e, idx) {
+        return '<div class="rep-row">' +
+          '<div class="rep-head"><span class="rep-title">에피소드 ' + (idx + 1) + "</span>" +
+          '<button type="button" class="mini-btn danger" data-ep-remove="' + idx + '">삭제</button></div>' +
+          '<div class="field"><label>제목</label>' +
+            '<input type="text" class="input" data-ep-title="' + idx + '" value="' + esc(e.title || "") + '" placeholder="에피소드 제목" maxlength="80" /></div>' +
+          '<div class="field"><label>내용</label>' +
+            '<textarea class="textarea" data-ep-content="' + idx + '" rows="4" placeholder="에피소드 내용을 적어주세요" maxlength="8000">' + esc(e.content || "") + "</textarea></div>" +
+        "</div>";
+      }
+
+      function renderEpRows() {
+        var box = $("ep-rows");
+        box.innerHTML = editorEps.map(epRowHtml).join("");
+        editorEps.forEach(function (e, idx) {
+          var tEl = box.querySelector('[data-ep-title="' + idx + '"]');
+          var cEl = box.querySelector('[data-ep-content="' + idx + '"]');
+          var rmEl = box.querySelector('[data-ep-remove="' + idx + '"]');
+          if (tEl) tEl.addEventListener("input", function () { editorEps[idx].title = this.value; });
+          if (cEl) cEl.addEventListener("input", function () { editorEps[idx].content = this.value; });
+          if (rmEl) rmEl.addEventListener("click", function () {
+            editorEps.splice(idx, 1);
+            renderEpRows();
+          });
+        });
+      }
+
+      /* ---------------- 편집: 열기 / 저장 ---------------- */
+
+      function openEditor(id) {
+        editingId = id || null;
+        $("editor-error").textContent = "";
+        var w = id ? findWork(id) : null;
+        $("editor-title").textContent = w ? "작품 수정" : "새 작품";
+
+        /* 소개 */
+        editorCover = w ? (w.cover || "") : "";
+        $("f-cover-url").value = (editorCover && editorCover.indexOf("data:") !== 0) ? editorCover : "";
+        renderCoverPreview();
+        $("f-short").value = w ? (w.shortIntro || "") : "";
+        $("f-tags").value = w ? (w.tags || []).join(", ") : "";
+        $("f-intro").value = w ? (w.intro || "") : "";
+        editorIntroImg = w ? (w.introImage || "") : "";
+        $("f-introimg-url").value = (editorIntroImg && editorIntroImg.indexOf("data:") !== 0) ? editorIntroImg : "";
+        renderIntroImgPreview();
+        $("f-charintro").value = w ? (w.charIntro || "") : "";
+
+        /* 프롬프트 */
+        $("f-title").value = w ? (w.title || "") : "";
+        $("f-promptdesc").value = w ? (w.promptDesc || "") : "";
+        var chars = (w && w.characters && w.characters.length) ? w.characters : [{ name: "", desc: "", image: "" }];
+        editorChars = chars.map(function (c) {
+          return { name: c.name || "", desc: c.desc || "", image: c.image || "" };
+        });
+        renderCharRows();
+
+        /* 설정집 / 에피소드 */
+        $("f-lore").value = w ? (w.lore || "") : "";
+        editorEps = ((w && w.episodes) || []).map(function (e) {
+          return { title: e.title || "", content: e.content || "" };
+        });
+        renderEpRows();
+
+        $("sheet-editor").classList.remove("hidden");
+        $("sheet-editor").scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeEditor() {
+        $("sheet-editor").classList.add("hidden");
+        if ($("sheet-detail").classList.contains("hidden")) document.body.style.overflow = "";
+      }
+
+      function parseTags(str) {
+        var out = [], seen = {};
+        (str || "").split(/[,\n#]/).forEach(function (t) {
+          t = t.trim();
+          if (t && !seen[t]) { seen[t] = 1; out.push(t); }
+        });
+        return out.slice(0, 20);
+      }
+
+      function saveWork(ev) {
+        ev.preventDefault();
+        if (previewMode) { toast("미리보기 모드예요. 로그인하면 저장할 수 있어요."); return; }
+        var title = $("f-title").value.trim();
+        if (!title) {
+          $("editor-error").textContent = "작품 제목을 입력해 주세요. (프롬프트 · 기본설정)";
+          $("f-title").focus();
+          return;
+        }
+        $("editor-error").textContent = "";
+        var data = {
+          title: title,
+          ownerUid: currentUser ? currentUser.uid : "",
+          ownerEmail: currentUser ? (currentUser.email || "") : "",
+          ownerName: currentNickname || (currentUser ? defaultNicknameFor(currentUser) : ""),
+          promptDesc: $("f-promptdesc").value.trim(),
+          characters: editorChars
+            .map(function (c) { return { name: (c.name || "").trim(), desc: (c.desc || "").trim(), image: c.image || "" }; })
+            .filter(function (c) { return c.name || c.desc || c.image; }),
+          lore: $("f-lore").value.trim(),
+          episodes: editorEps
+            .map(function (e) { return { title: (e.title || "").trim(), content: (e.content || "").trim() }; })
+            .filter(function (e) { return e.title || e.content; }),
+          cover: editorCover || "",
+          shortIntro: $("f-short").value.trim(),
+          tags: parseTags($("f-tags").value),
+          intro: $("f-intro").value.trim(),
+          introImage: editorIntroImg || "",
+          charIntro: $("f-charintro").value.trim(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        var btn = $("editor-submit-btn");
+        btn.disabled = true;
+        var finish = function () { btn.disabled = false; };
+        var fail = function (err) {
+          $("editor-error").textContent = "저장에 실패했어요: " + err.message;
+          finish();
+        };
+        if (editingId) {
+          worksRef().doc(editingId).update(data).then(function () {
+            finish(); closeEditor();
+            toast("수정했어요");
+          }).catch(fail);
+        } else {
+          data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+          worksRef().add(data).then(function () {
+            finish(); closeEditor(); toast("새 작품을 저장했어요");
+          }).catch(fail);
+        }
+      }
+
+      /* ---------------- 닉네임 저장 (마이 탭) ---------------- */
+
+      function saveNickname() {
+        if (previewMode) { toast("미리보기 모드예요. 로그인하면 닉네임을 저장할 수 있어요."); return; }
+        if (!currentUser || !db) return;
+        var input = $("my-nickname-input");
+        var val = input ? input.value.trim() : "";
+        if (!val) val = emailPrefix(currentUser.email) || "사용자";
+        var btn = $("my-nickname-save-btn");
+        if (btn) btn.disabled = true;
+        profileRef(currentUser.uid).set({
+          nickname: val,
+          email: currentUser.email || "",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).then(function () {
+          currentNickname = val;
+          if (currentUser && currentUser.uid) adminProfiles[currentUser.uid] = val;
+          if (currentUser.updateProfile) currentUser.updateProfile({ displayName: val }).catch(function () {});
+          applyNicknameUI();
+          if (input) input.value = val;
+          renderAdminGrid();
+          toast("닉네임을 저장했어요");
+        }).catch(function (err) {
+          toast("닉네임 저장에 실패했어요: " + err.message);
+        }).then(function () { if (btn) btn.disabled = false; });
+      }
+
+      /* ---------------- 탭 / 미리보기 ---------------- */
+
+      function switchTab(tab) {
+        // 관리자가 아닌데 관리자 탭을 열려고 하면 홈으로
+        if (tab === "admin" && !isAdminUser()) tab = "home";
+        $("tab-home").classList.toggle("hidden", tab !== "home");
+        $("tab-admin").classList.toggle("hidden", tab !== "admin");
+        $("tab-my").classList.toggle("hidden", tab !== "my");
+        $("nav-home").classList.toggle("active", tab === "home");
+        var navAdmin = $("nav-admin");
+        if (navAdmin) navAdmin.classList.toggle("active", tab === "admin");
+        $("nav-my").classList.toggle("active", tab === "my");
+        if (tab === "admin") renderAdminGrid();
+        window.scrollTo(0, 0);
+      }
+
+      function guardWrite() {
+        if (previewMode) { toast("미리보기 모드예요. 로그인하면 저장할 수 있어요."); return true; }
+        return false;
+      }
+
+      function enterPreview() {
+        previewMode = true;
+        works = [];
+        adminWorks = [];
+        showScreen("app");
+        switchTab("home");
+        $("preview-banner").classList.remove("hidden");
+        $("appbar-avatar").textContent = "?";
+        // 배지 유지하면서 이름만 교체
+        try { $("my-name").childNodes[0].textContent = "미리보기 "; } catch (e) { $("my-name").textContent = "미리보기"; }
+        $("my-admin-badge").classList.add("hidden");
+        $("my-admin-box").classList.add("hidden");
+        $("nav-admin").classList.add("hidden");
+        $("my-email").textContent = "로그인하면 내 계정이 표시돼요";
+        $("grid-spinner").classList.add("hidden");
+        renderGrid();
+      }
+
+      function exitPreview() {
+        previewMode = false;
+        $("preview-banner").classList.add("hidden");
+        showScreen("login");
+      }
+
+      /* ---------------- 이벤트 연결 ---------------- */
+
+      function bindEvents() {
+        /* 로그인 화면 */
+        $("google-login-btn").addEventListener("click", doGoogleLogin);
+        $("email-form").addEventListener("submit", doEmailSubmit);
+        $("toggle-signup-btn").addEventListener("click", function () { setSignupMode(!signupMode); });
+        $("login-preview-btn").addEventListener("click", enterPreview);
+
+        /* 앱 */
+        $("search-input").addEventListener("input", renderGrid);
+        $("admin-search-input").addEventListener("input", renderAdminGrid);
+        $("nav-home").addEventListener("click", function () { switchTab("home"); });
+        $("nav-admin").addEventListener("click", function () { switchTab("admin"); });
+        $("nav-my").addEventListener("click", function () { switchTab("my"); });
+        $("appbar-avatar").addEventListener("click", function () { switchTab("my"); });
+        $("nav-add").addEventListener("click", function () { if (!guardWrite()) openEditor(null); });
+        $("empty-add-btn").addEventListener("click", function () { if (!guardWrite()) openEditor(null); });
+        $("preview-exit-btn").addEventListener("click", exitPreview);
+        $("logout-btn").addEventListener("click", function () {
+          if (previewMode) { exitPreview(); return; }
+          if (auth) auth.signOut();
+        });
+        var nickSaveBtn = $("my-nickname-save-btn");
+        if (nickSaveBtn) nickSaveBtn.addEventListener("click", saveNickname);
+        var nickInputEl = $("my-nickname-input");
+        if (nickInputEl) nickInputEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); saveNickname(); } });
+        $("admin-copy-rules-btn").addEventListener("click", function () { copyText(FIRESTORE_RULES_TEXT, "Firestore 규칙을 복사했어요"); });
+        $("my-copy-rules-btn").addEventListener("click", function () { copyText(FIRESTORE_RULES_TEXT, "Firestore 규칙을 복사했어요"); });
+        $("admin-retry-btn").addEventListener("click", function () {
+          $("admin-permission-box").classList.add("hidden");
+          startAdminListener();
+          toast("다시 불러오는 중이에요");
+        });
+
+        /* 상세 */
+        $("detail-back").addEventListener("click", closeDetail);
+        $("detail-edit-btn").addEventListener("click", function () {
+          if (detailFromAdmin) { toast("관리자 보기에서는 수정할 수 없어요"); return; }
+          if (detailId) openEditor(detailId);
+        });
+        $("detail-delete-btn").addEventListener("click", function () {
+          if (detailFromAdmin) { toast("관리자 보기에서는 삭제할 수 없어요"); return; }
+          if (detailId) $("modal-delete").classList.remove("hidden");
+        });
+        $("copy-prompt-btn").addEventListener("click", function () {
+          var w = detailFromAdmin ? detailAdminWork : findWork(detailId);
+          if (w) copyText(buildPromptText(w), "프롬프트를 복사했어요");
+        });
+
+        /* 삭제 모달 */
+        $("delete-cancel-btn").addEventListener("click", function () { $("modal-delete").classList.add("hidden"); });
+        $("modal-delete").addEventListener("click", function (ev) {
+          if (ev.target === this) this.classList.add("hidden");
+        });
+        $("delete-confirm-btn").addEventListener("click", function () {
+          if (detailFromAdmin) { $("modal-delete").classList.add("hidden"); toast("관리자 보기에서는 삭제할 수 없어요"); return; }
+          if (!detailId) return;
+          var id = detailId;
+          $("modal-delete").classList.add("hidden");
+          worksRef().doc(id).delete().then(function () {
+            closeDetail();
+            toast("삭제했어요");
+          }).catch(function (err) { toast("삭제에 실패했어요: " + err.message); });
+        });
+
+        /* 편집: 표지 / 소개글 사진 */
+        $("cover-file").addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          this.value = "";
+          if (f) processImageFile(f, 900, function (url) {
+            editorCover = url;
+            $("f-cover-url").value = "";
+            renderCoverPreview();
+          });
+        });
+        $("cover-remove-btn").addEventListener("click", function () {
+          editorCover = "";
+          $("f-cover-url").value = "";
+          renderCoverPreview();
+        });
+        $("f-cover-url").addEventListener("input", function () {
+          var v = this.value.trim();
+          if (v) { editorCover = v; renderCoverPreview(); }
+          else if (editorCover && editorCover.indexOf("data:") !== 0) { editorCover = ""; renderCoverPreview(); }
+        });
+        $("introimg-file").addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          this.value = "";
+          if (f) processImageFile(f, 900, function (url) {
+            editorIntroImg = url;
+            $("f-introimg-url").value = "";
+            renderIntroImgPreview();
+          });
+        });
+        $("introimg-remove-btn").addEventListener("click", function () {
+          editorIntroImg = "";
+          $("f-introimg-url").value = "";
+          renderIntroImgPreview();
+        });
+        $("f-introimg-url").addEventListener("input", function () {
+          var v = this.value.trim();
+          if (v) { editorIntroImg = v; renderIntroImgPreview(); }
+          else if (editorIntroImg && editorIntroImg.indexOf("data:") !== 0) { editorIntroImg = ""; renderIntroImgPreview(); }
+        });
+
+        /* 편집: 행 추가 / 저장 */
+        $("add-char-btn").addEventListener("click", function () {
+          editorChars.push({ name: "", desc: "", image: "" });
+          renderCharRows();
+        });
+        $("add-ep-btn").addEventListener("click", function () {
+          editorEps.push({ title: "", content: "" });
+          renderEpRows();
+        });
+        $("editor-back").addEventListener("click", closeEditor);
+        $("editor-form").addEventListener("submit", saveWork);
+        $("editor-save-btn").addEventListener("click", function () {
+          $("editor-form").dispatchEvent(new Event("submit", { cancelable: true }));
+        });
+
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Escape") return;
+          if (!$("modal-delete").classList.contains("hidden")) $("modal-delete").classList.add("hidden");
+          else if (!$("sheet-editor").classList.contains("hidden")) closeEditor();
+          else if (!$("sheet-detail").classList.contains("hidden")) closeDetail();
+        });
+      }
+
+      function copyText(text, okMsg) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); toast(okMsg); }
+          catch (e) { toast("복사에 실패했어요. 길게 눌러 직접 복사해 주세요."); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+        } else fallback();
+      }
+
+      /* ---------------- 시작 ---------------- */
+
+      document.addEventListener("DOMContentLoaded", function () {
+        bindEvents();
+        initFirebase(FIREBASE_CONFIG);
+      });
+    </script>
+  </body>
+</html>
